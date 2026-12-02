@@ -43,7 +43,14 @@ namespace LucidLoop.Gyms
             if (!Coordinator) { enabled = false; return; }
             if (!GetComponent<EncounterVictoryPresentation>()) gameObject.AddComponent<EncounterVictoryPresentation>();
             if (!GetComponent<EncounterInformationBridge>()) gameObject.AddComponent<EncounterInformationBridge>();
-            Build(); Wire(); ShowState(Coordinator.State); ShowStatus(Coordinator.Status);
+            Build(); Wire();
+            var dialogueBridge = GetComponent<EncounterDialogueBoxBridge>();
+            if (!dialogueBridge) dialogueBridge = gameObject.AddComponent<EncounterDialogueBoxBridge>();
+            dialogueBridge.Coordinator = Coordinator;
+            dialogueBridge.Voice = Voice;
+            dialogueBridge.LegacyConversation = responsiveLayout.Conversation.GetComponent<CanvasGroup>();
+            if (!dialogueBridge.LegacyConversation) dialogueBridge.LegacyConversation = responsiveLayout.Conversation.gameObject.AddComponent<CanvasGroup>();
+            ShowState(Coordinator.State); ShowStatus(Coordinator.Status);
             UpdatePortrait();
             canvas.gameObject.AddComponent<EncounterDialogueStyle>().Initialize(this, responsiveLayout);
         }
@@ -175,7 +182,7 @@ namespace LucidLoop.Gyms
 
         void ReadFloorTap()
         {
-            if (InformationNotificationUI.SuppressFloorTap || !Coordinator.IsReady || paused || !Rig || Rig.Target || (reply && reply.isFocused)) { floorTap.Cancel(); return; }
+            if (DialogueBoxController.InputBlocked || InformationNotificationUI.SuppressFloorTap || !Coordinator.IsReady || paused || !Rig || Rig.Target || (reply && reply.isFocused)) { floorTap.Cancel(); return; }
             Vector2 position;
             bool tap;
             if (Input.touchCount > 0)
