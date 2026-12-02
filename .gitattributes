@@ -82,3 +82,4 @@ Unity/Assets/LiveSpeech/Resources/LiveSpeech/*.bytes -text
 # Preserve bundled TMP Essentials and font-license formatting.
 "Unity/Assets/TextMesh Pro/**" whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 Unity/Assets/Gyms/Resources/Victory/OFL.txt whitespace=-blank-at-eol
+Unity/Assets/Gyms/Resources/Information/OFL.txt whitespace=-blank-at-eol
